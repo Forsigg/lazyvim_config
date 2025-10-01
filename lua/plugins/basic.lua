@@ -4,7 +4,7 @@ return {
     event = "InsertEnter",
     opts = {},
   }, -- Autopair brackets
-  { "echasnovski/mini.pairs", enabled = false },
+  { "nvim-mini/mini.pairs", enabled = false },
 
   { "yamatsum/nvim-cursorline" }, -- Highliting words under cursor
   { "xiyaowong/virtcolumn.nvim" }, -- Line lngth column
