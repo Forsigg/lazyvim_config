@@ -1,7 +1,6 @@
 local none_ls = require("null-ls")
 local u = require("null-ls.utils")
-local custom_code_actions = require("config.code_actions")
-
+require("config.code_actions")
 
 vim.lsp.handlers["textDocument/codeAction"] = nil
 
@@ -15,8 +14,6 @@ return {
     opts.sources = {
       none_ls.builtins.code_actions.gitsigns,
       none_ls.builtins.formatting.stylua,
-      custom_code_actions.toml_code_actions,
-      custom_code_actions.python_code_actions,
     }
   end,
 }

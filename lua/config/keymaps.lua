@@ -43,8 +43,11 @@ wk.add({"<leader>ft", desc="Search Todo's"})
 
 
 -- Telescope
+vim.keymap.set("n", "<leader>/", function()
+  require("telescope.builtin").live_grep({ cwd = LazyVim.root(), sorting_strategy = "ascending" })
+end, { desc = "Grep project" })
 vim.keymap.set("n", "<leader>r", function()
-  Snacks.picker.resume()
+  require("telescope.builtin").resume({ sorting_strategy = "ascending" })
 end, { desc = "Resume picker" })
 wk.add({"<leader>r", desc = "Resume picker"})
 

@@ -8,6 +8,7 @@ vim.opt.autoread = true
 
 -- Disable autoformat on save
 vim.g.autoformat = false
+vim.cmd.packadd("nvim.difftool")
 
 -- Line numbers
 function LineNumberColors()

@@ -77,7 +77,6 @@ return {
               function()
                 locations("textDocument/references", "lsp_references", "References")
               end,
-              nowait = true,
               desc = "References",
             },
             {
