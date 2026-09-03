@@ -10,7 +10,6 @@ return {
   -- Generate docstrings
   {
     "kkoomen/vim-doge",
-    run = ":call doge#install()",
     ft = { "python" },
     keys = {},
     lazy = true,

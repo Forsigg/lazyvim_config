@@ -3,27 +3,41 @@ return {
   {
     "saghen/blink.cmp",
     event = { "InsertEnter", "CmdLineEnter" },
+
+  ---@module 'blink.cmp'
+  ---@type blink.cmp.Config
     opts = {
       snippets = {
-        expand = function(snippet, _)
+        expand = function(snippet)
           return LazyVim.cmp.expand(snippet)
         end,
       },
       appearance = {
-        -- sets the fallback highlight groups to nvim-cmp's highlight groups
-        -- useful for when your theme doesn't support blink.cmp
-        -- will be removed in a future release, assuming themes add support
         use_nvim_cmp_as_default = false,
-        -- set to 'mono' for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-        -- adjusts spacing to ensure icons are aligned
         nerd_font_variant = "mono",
+      },
+      signature = {
+        enabled = true,
+        trigger = {
+          enabled = true,
+          show_on_keyword = false,
+          show_on_trigger_character = true,
+          show_on_insert = false,
+          show_on_insert_on_trigger_character = true,
+        },
+        window = {
+          border = 'rounded',
+          treesitter_highlighting = true,
+          show_documentation = false,
+          scrollbar = true,
+          max_width = 70,
+        }
       },
       completion = {
         list = {
           selection = { auto_insert = true, preselect = false },
         },
         accept = {
-          -- experimental auto-brackets support
           auto_brackets = {
             enabled = true,
           },
@@ -41,14 +55,7 @@ return {
           enabled = vim.g.ai_cmp,
         },
       },
-
-      -- experimental signature help support
-      -- signature = { enabled = true },
-
       sources = {
-        -- adding any nvim-cmp sources here will enable them
-        -- with blink.compat
-        -- compat = { "cmp-cmdline" },
         default = { "lsp", "path", "snippets", "buffer" },
         compat = { "conjure" },
       },
